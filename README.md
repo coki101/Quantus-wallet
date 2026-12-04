@@ -1,4 +1,4 @@
-# Quantum Research Desk
+# QUANTUS
 
 Independent research interface about Quantus (QTC). Not affiliated with the Quantus team.
 
