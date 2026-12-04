@@ -1,0 +1,14 @@
+/* Scoped artwork: preserve the existing grid, typography and links. */
+#ecosystem .eco-visual{width:100%;height:clamp(170px,16vw,245px);margin:12px 0 26px;display:grid;place-items:center;overflow:hidden}
+#ecosystem .eco-visual svg{display:block;width:100%;height:100%;max-width:380px}
+#ecosystem .eco-float{transform-box:fill-box;transform-origin:center;animation:eco-float 5s ease-in-out infinite}
+#ecosystem .eco-pulse{animation:eco-pulse 3s ease-in-out infinite}
+#ecosystem .eco-flow{animation:eco-flow 3.2s linear infinite}
+#ecosystem .eco-ring{transform-box:fill-box;transform-origin:center;animation:eco-ring 3s ease-out infinite}
+#ecosystem .eco-scan{animation:eco-flow 4s linear infinite}
+@keyframes eco-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes eco-pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes eco-flow{to{stroke-dashoffset:-194}}
+@keyframes eco-ring{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.65);opacity:0}}
+@media(max-width:600px){#ecosystem .eco-visual{height:200px}}
+@media(prefers-reduced-motion:reduce){#ecosystem .eco-visual *{animation:none!important}}
