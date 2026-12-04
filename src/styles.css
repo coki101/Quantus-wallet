@@ -11,3 +11,6 @@ html{scroll-padding-top:86px}.header-inner{min-height:76px}.header-buy .button{b
 
 /* Transparent vector assets retain their sharpness on high-DPI displays. */
 .header-inner .brand .brand-wordmark{display:block;width:clamp(142px,13vw,224px);height:auto;max-width:100%;flex:none}.header-inner .brand{min-width:0}footer .brand .brand-wordmark{display:block;width:min(280px,100%);height:auto}@media(max-width:600px){.header-inner .brand .brand-wordmark{width:156px}}
+
+/* Supplied transparent wordmark and clear publisher identification. */
+.brand-group{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}.publisher-label{font-size:10px;line-height:1.35;color:#c5c5c5;letter-spacing:0;text-transform:none}.header-inner .brand .brand-wordmark{width:196px;height:auto;max-width:100%}footer .brand .brand-wordmark{width:204px;height:auto}@media(max-width:600px){.header-inner .brand .brand-wordmark{width:156px}.publisher-label{font-size:10px}}
