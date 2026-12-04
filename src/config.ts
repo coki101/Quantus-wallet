@@ -1,6 +1,6 @@
 // Public links are fixed to the published Quantus resources. Never insert an unrelated mint.
 export const project = {
-  name: "Quantum Research Desk", ticker: "QTC", network: "Quantus Layer 1",
+  name: "QUANTUS", ticker: "QTC", network: "Quantus Layer 1",
   official: "https://www.quantus.com/",
   buy: "https://near.com/swap?from=USDC&to=QTC",
   whitepaper: "https://www.quantus.com/whitepaper/",
