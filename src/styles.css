@@ -31,7 +31,7 @@ html{scroll-padding-top:86px}.header-inner{min-height:76px}.header-buy .button{b
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 13.6px 24px;
   align-items: center;
-  padding: clamp(17px, 2.125vw, 30.6px) clamp(16px, 3vw, 48px);
+  padding: clamp(13.6px, 1.7vw, 24.48px) clamp(16px, 3vw, 48px) clamp(17px, 2.125vw, 30.6px);
   background: linear-gradient(105deg, #201510 0%, #131110 70%, #101010 100%);
   border-top: 1px solid #ff6933;
   border-bottom: 1px solid #75402b;
