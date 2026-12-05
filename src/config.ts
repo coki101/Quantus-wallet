@@ -2,7 +2,7 @@
 export const project = {
   name: "QUANTUS", ticker: "QTC", network: "Quantus Layer 1",
   // Official bridged QTC on Solana; verify against the published token registry.
-  contractAddress: "eeerr",
+  contractAddress: "BokbeXrEGkcCvr7nZm1Ve2hmH9rMdCt7x5JpkFoTpump",
   contractNetwork: "Solana",
   contractSource: "https://www.quantus.com/tokens/wrapped/sol/",
   coinGeckoId: "quantus",
