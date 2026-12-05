@@ -29,13 +29,12 @@ html{scroll-padding-top:86px}.header-inner{min-height:76px}.header-buy .button{b
 #market-terminal .contract-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 16px 24px;
+  gap: 0 24px;
   align-items: center;
-  padding: clamp(20px, 2.5vw, 36px) clamp(16px, 3vw, 48px);
+  padding: 0 clamp(16px, 3vw, 48px);
   background: linear-gradient(105deg, #201510 0%, #131110 70%, #101010 100%);
-  border-top: 1px solid #ff6933;
-  border-bottom: 1px solid #75402b;
-  box-shadow: inset 4px 0 0 var(--accent);
+  border: 0;
+  box-shadow: none;
 }
 #market-terminal .contract-label {
   grid-column: 1;
@@ -53,9 +52,9 @@ html{scroll-padding-top:86px}.header-inner{min-height:76px}.header-buy .button{b
   grid-row: 2;
   display: block;
   width: 100%;
-  padding: 11.7px clamp(7.8px, 1.3vw, 15.6px);
-  border: 1px solid #9c4c2c;
-  background: #100e0d;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: #ff8b59;
   font-family: var(--mono);
   font-size: clamp(10.4px, 1.365vw, 19.5px);
@@ -66,7 +65,7 @@ html{scroll-padding-top:86px}.header-inner{min-height:76px}.header-buy .button{b
   overflow-wrap: anywhere;
   word-break: normal;
   text-shadow: 0 0 14px #ff693326;
-  box-shadow: 0 0 18px #ff69330d;
+  box-shadow: none;
   user-select: all;
   cursor: text;
 }
@@ -117,7 +116,7 @@ html{scroll-padding-top:86px}.header-inner{min-height:76px}.header-buy .button{b
 @media (max-width: 760px) {
   #market-terminal .contract-row {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    gap: 0;
   }
   #market-terminal .contract-label,
   #market-terminal .contract-value,
@@ -127,7 +126,7 @@ html{scroll-padding-top:86px}.header-inner{min-height:76px}.header-buy .button{b
   }
   #market-terminal .contract-value {
     font-size: clamp(10.4px, 2.73vw, 13.65px);
-    padding: 9.1px 7.8px;
+    padding: 0;
   }
   #market-terminal .contract-actions {
     justify-content: flex-start;
