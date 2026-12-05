@@ -144,3 +144,7 @@ html{scroll-padding-top:86px}.header-inner{min-height:76px}.header-buy .button{b
   #market-terminal .contract-actions button,
   #market-terminal .contract-actions a { transition: none; }
 }
+
+/* Seven market fields; preserve the existing responsive grid at smaller widths. */
+@media(min-width:1001px){.market .metric-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+#market-terminal .contract-label span{overflow-wrap:anywhere;min-width:0}

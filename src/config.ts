@@ -1,7 +1,7 @@
-// Public links are fixed to the published Quantus resources. Never insert an unrelated mint.
+// Official project resources and the independently configurable Solana market are separate.
 export const project = {
   name: "QUANTUS", ticker: "QTC", network: "Quantus Layer 1",
-  // Official bridged QTC on Solana; verify against the published token registry.
+  // Market panel: enter any Solana mint. This does not establish official QTC affiliation.
   contractAddress: "BokbeXrEGkcCvr7nZm1Ve2hmH9rMdCt7x5JpkFoTpump",
   contractNetwork: "Solana",
   contractSource: "https://www.quantus.com/tokens/wrapped/sol/",
