@@ -23,3 +23,124 @@ html{scroll-padding-top:86px}.header-inner{min-height:76px}.header-buy .button{b
 .market .metric strong.market-positive{color:#70c99c}.market .metric strong.market-negative{color:#fa8274}.token-ca{overflow-wrap:anywhere;font-size:12px}
 @media(max-width:1000px){.market .metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.market .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market .metric:last-child{grid-column:auto}.contract-row{gap:10px}.contract-value{flex-basis:100%}.contract-actions{width:100%}}
+
+
+/* Contract spotlight: a full-width, selectable address with a prominent copy action. */
+#market-terminal .contract-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 24px;
+  align-items: center;
+  padding: clamp(20px, 2.5vw, 36px) clamp(16px, 3vw, 48px);
+  background: linear-gradient(105deg, #201510 0%, #131110 70%, #101010 100%);
+  border-top: 1px solid #ff6933;
+  border-bottom: 1px solid #75402b;
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+#market-terminal .contract-label {
+  grid-column: 1;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 18px;
+  letter-spacing: .08em;
+}
+#market-terminal .contract-label span {
+  font-size: 11px;
+  color: #c5b4aa;
+}
+#market-terminal .contract-value {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: block;
+  width: 100%;
+  padding: 18px clamp(12px, 2vw, 24px);
+  border: 1px solid #9c4c2c;
+  background: #100e0d;
+  color: #ff8b59;
+  font-family: var(--mono);
+  font-size: clamp(16px, 2.1vw, 30px);
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: .015em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-shadow: 0 0 14px #ff693326;
+  box-shadow: 0 0 18px #ff69330d;
+  user-select: all;
+  cursor: text;
+}
+#market-terminal .contract-actions {
+  grid-column: 2;
+  grid-row: 1;
+  gap: 10px;
+  justify-content: flex-end;
+}
+#market-terminal .contract-actions button,
+#market-terminal .contract-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 11px;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+#market-terminal .contract-actions button:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #101010;
+  font-weight: 700;
+}
+#market-terminal .contract-actions button:not(:disabled):hover {
+  background: #ff9467;
+  border-color: #ff9467;
+}
+#market-terminal .contract-actions a:hover {
+  border-color: var(--accent);
+  background: #251710;
+}
+#market-terminal .contract-feedback {
+  grid-column: 1 / -1;
+  color: #ffb291;
+  font-size: 12px;
+}
+#token .token-ca {
+  display: block;
+  color: #ff8b59;
+  font-size: clamp(15px, 1.2vw, 19px);
+  font-weight: 600;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+@media (max-width: 760px) {
+  #market-terminal .contract-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #market-terminal .contract-label,
+  #market-terminal .contract-value,
+  #market-terminal .contract-actions {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  #market-terminal .contract-value {
+    font-size: clamp(16px, 4.2vw, 21px);
+    padding: 14px 12px;
+  }
+  #market-terminal .contract-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+  #market-terminal .contract-actions button {
+    flex: 1 0 100%;
+  }
+  #market-terminal .contract-actions a {
+    flex: 1 1 auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #market-terminal .contract-actions button,
+  #market-terminal .contract-actions a { transition: none; }
+}
