@@ -2,7 +2,7 @@
 export const project = {
   name: "QUANTUS", ticker: "QTC", network: "Quantus Layer 1",
   // Market panel: enter any Solana mint. This does not establish official QTC affiliation.
-  contractAddress: "",
+  contractAddress: "HU8M1mwiGr8EZKgoSXCwV2FQicqawqoKxihm8v3Apump",
   contractNetwork: "Solana",
   contractSource: "https://www.quantus.com/tokens/wrapped/sol/",
   coinGeckoId: "quantus",
