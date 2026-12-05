@@ -12,3 +12,14 @@ html{scroll-padding-top:86px}.header-inner{min-height:76px}.header-buy .button{b
 
 /* Supplied transparent wordmark and clear publisher identification. */
 .brand-group{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}.header-inner .brand .brand-wordmark{width:196px;height:auto;max-width:100%}footer .brand .brand-wordmark{width:204px;height:auto}@media(max-width:600px){.header-inner .brand .brand-wordmark{width:156px}}
+
+/* Market terminal: contract and source attribution remain visible at every viewport. */
+.market .metric-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.contract-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px clamp(16px,3vw,48px);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px}
+.contract-label{display:flex;gap:10px;align-items:center;color:var(--accent);font-weight:700}.contract-label span{font-size:10px;font-weight:400;color:var(--muted)}
+.contract-value{min-width:0;flex:1 1 290px;overflow-wrap:anywhere;color:#efefef;user-select:all;font-size:12px}
+.contract-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.contract-actions button,.contract-actions a{border:1px solid #555;padding:8px 10px;color:var(--accent);background:transparent;font:10px var(--mono)}
+.contract-actions button:disabled{opacity:.45;cursor:not-allowed}.contract-feedback{color:var(--muted);font-size:10px}.contract-feedback:empty{display:none}
+.market .metric strong.market-positive{color:#70c99c}.market .metric strong.market-negative{color:#fa8274}.token-ca{overflow-wrap:anywhere;font-size:12px}
+@media(max-width:1000px){.market .metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.market .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market .metric:last-child{grid-column:auto}.contract-row{gap:10px}.contract-value{flex-basis:100%}.contract-actions{width:100%}}

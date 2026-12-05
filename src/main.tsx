@@ -2,14 +2,14 @@ import {useEffect,useState} from "react";
 import type {ReactNode} from "react";
 import {createRoot} from "react-dom/client";
 import {project as p} from "./config";
-import {parseMarket,usd,probabilities} from "./market.mjs";
-import type {Market} from "./market.mjs";
+import {probabilities,isVerifiedQtcMint} from "./market.mjs";
+import MarketBar from "./MarketBar";
 import Wave from "./Wave";
 import EcosystemGraphic from "./EcosystemGraphic";
 import "./styles.css";
 
 const External=({href,children,primary=false}:{href:string;children:ReactNode;primary?:boolean})=><a className={"button"+(primary?" primary":"")} href={href} target="_blank" rel="noopener noreferrer">{children} <span aria-hidden="true">↗</span></a>;
-const Buy=()=> <External href={p.buy} primary>BUY $QTC</External>;
+const Buy=()=> <External href="https://www.quantus.com/blog/how-to-get-qtc-on-solana/" primary>QTC PURCHASE GUIDE</External>;
 // Wallet downloads are handled exclusively by the original provider.
 const DownloadWallet=()=> <a className="button primary wallet-download" href={p.wallet} target="_blank" rel="noopener noreferrer" title="Open quantus.com for the official wallet download">DOWNLOAD WALLET <span aria-hidden="true">↗</span></a>;
 const Label=({children}:{children:ReactNode})=><p className="eyebrow">{children}</p>;
@@ -18,21 +18,6 @@ const Section=({id,label,title,children}:{id:string;label:string;title:string;ch
 function Header(){const [open,setOpen]=useState(false);
  useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==="Escape")setOpen(false)};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[]);
  return <header><div className="header-inner"><div className="brand-group"><a className="brand" href="#home" aria-label="QUANTUS community information home"><img className="brand-wordmark" src="/quantus-logo.png" alt={p.name} width="204" height="47"/></a></div><button className="menu" onClick={()=>setOpen(!open)} aria-expanded={open} aria-controls="nav">{open?"CLOSE":"MENU"}</button><nav id="nav" className={open?"nav open":"nav"}>{[["technology","Technology"],["token","QTC"],["tools","Tools"],["community","Community"],["research","Research"]].map(([id,name])=><a key={id} href={"#"+id} onClick={()=>setOpen(false)}>{name}</a>)}</nav><div className="header-buy"><DownloadWallet/></div></div></header>;
-}
-
-function MarketBar(){
- const [data,setData]=useState<Market|null>(null),[status,setStatus]=useState("CONNECTING"),[updated,setUpdated]=useState<string>(""),[retry,setRetry]=useState(0);
- useEffect(()=>{
-  let active=true,busy=false,controller:AbortController|undefined;
-  async function load(){if(busy||document.hidden)return;busy=true;controller=new AbortController();const timeout=window.setTimeout(()=>controller?.abort(),9000);
-   try{const response=await fetch("https://api.coingecko.com/api/v3/simple/price?ids=quantus&vs_currencies=usd&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true&include_last_updated_at=true",{signal:controller.signal});if(!response.ok)throw new Error("HTTP "+response.status);const next=parseMarket(await response.json());if(active){setData(next);setStatus("AVAILABLE");setUpdated(next.timestamp?new Date(next.timestamp*1000).toLocaleString():"Source time unavailable");}}
-   catch{if(active){setStatus("DATA UNAVAILABLE / LAST KNOWN VALUES");}}
-   finally{window.clearTimeout(timeout);busy=false;}
-  }
-  void load();const timer=window.setInterval(load,60000);return()=>{active=false;window.clearInterval(timer);controller?.abort();};
- },[retry]);
- const metrics=[["PRICE",usd(data?.price??null)],["MARKET CAP",usd(data?.cap??null)],["24H VOLUME",usd(data?.volume??null)],["24H CHANGE",data?.change==null?"—":data.change.toFixed(2)+"%"],["NETWORK","QUANTUS L1"]];
- return <div className="market"><div className="metric-grid">{metrics.map(([title,value])=><div className="metric" key={title}><span>{title}</span><strong>{value}</strong></div>)}</div><div className="market-meta"><span aria-live="polite">{status}{updated?" · "+updated:""}</span><a href={p.market} target="_blank" rel="noopener noreferrer">COINGECKO ↗</a><button onClick={()=>setRetry(x=>x+1)}>REFRESH</button></div></div>;
 }
 
 const risk=[["Bitcoin","ECDSA / Schnorr"],["Ethereum","ECDSA"],["Solana","Ed25519"],["Post-quantum","ML-DSA"]];
@@ -51,7 +36,7 @@ function Tools(){
 function App(){return <><a className="skip" href="#main">Skip to content</a><Header/><main id="main"><section id="home" className="hero"><Wave/><div className="hero-content"><h1>Explore the next era<br/>of digital security.</h1><p>Research the quantum transition, compare cryptographic approaches and follow Quantus market information.</p><div className="actions"><DownloadWallet/><External href={p.whitepaper}>READ WHITEPAPER</External></div><p className="hero-note">Wallet download via quantus.com</p></div></section><MarketBar/>
  <Section id="threat" label="01 / THE QUANTUM THREAT" title="Cryptography faces a new frontier."><div className="threat"><div className="threat-lead"><span className="accent mono">THEORETICAL RISK / RESEARCH</span><p>Large fault-tolerant quantum computers could challenge widely used public-key signature schemes. Timing and practical resources remain uncertain.</p></div><div className="cards four">{risk.map(([chain,scheme],i)=><article key={chain}><Label>{chain}</Label><h3>{scheme}</h3><span className={i===3?"signal":"accent"}>{i===3?"POST-QUANTUM STANDARD":"QUANTUM-SENSITIVE"}</span></article>)}</div><div className="threat-foot"><p>Compare standardized algorithms and their assumptions.</p><External href={p.nist}>NIST FIPS 204</External></div></div></Section>
  <Section id="technology" label="02 / TECHNOLOGY" title="A different approach to security."><p className="intro">Quantus describes an independent layer-one architecture using lattice-based signatures, proof-of-work and zero-knowledge techniques. The source for these protocol claims is its published whitepaper.</p><div className="cards three">{[["POST-QUANTUM SIGNATURES",["Algorithm","ML-DSA"],["Standard","FIPS 204"],["Role","Digital signatures"]],["ZERO-KNOWLEDGE PROOFS",["Approach","Recursive proofs"],["Role","Privacy / scaling"],["Reference","Whitepaper"]],["NETWORK ARCHITECTURE",["Network","Layer 1"],["Consensus","Proof of Work"],["Asset","QTC"]]].map(([title,...rows])=><article key={title as string}><Label>{title as string}</Label>{(rows as string[][]).map(([key,value])=><details key={key}><summary><span>{key}</span><strong>{value}</strong></summary><p>See the published specification for context and limitations. <a href={p.whitepaper} target="_blank" rel="noopener noreferrer">Source ↗</a></p></details>)}</article>)}</div></Section>
- <Section id="token" label="03 / THE COIN" title="Understand the QTC asset."><div className="cards three"><article><h3>Native currency</h3><p>QTC is described in the project documentation as the native currency of the Quantus network.</p><External href={p.docs}>DOCUMENTATION</External></article><article><h3>Market access</h3><p>The external trading route below is the one published on the Quantus website. Verify all asset details before using it.</p><Buy/></article><article><h3>Contract address (CA)</h3><p className="mono">N/A — NATIVE L1 COIN</p><p>No official Solana mint is established by the referenced documentation. This page does not publish unrelated addresses.</p><External href={p.explorer}>NETWORK EXPLORER</External></article></div></Section>
+ <Section id="token" label="03 / THE COIN" title="Understand the QTC asset."><div className="cards three"><article><h3>Native currency</h3><p>QTC is described in the project documentation as the native currency of the Quantus network.</p><External href={p.docs}>DOCUMENTATION</External></article><article><h3>Market access</h3><p>Read the published guide for acquiring the verified wrapped QTC asset. Verify the mint before trading.</p><Buy/></article><article><h3>Contract address (CA)</h3><p className="mono token-ca">{isVerifiedQtcMint(p.contractAddress)?p.contractAddress:"UNVERIFIED CA"}</p><p>Wrapped QTC on Solana is an SPL token bridged from the native Quantus network.</p><External href={p.contractSource}>VERIFY TOKEN ADDRESS</External></article></div></Section>
  <Section id="ecosystem" label="04 / ECOSYSTEM" title="Public tools and resources."><div className="cards three">{([["WALLET","Access wallet information on the project website.",p.wallet,"DOWNLOAD WALLET","wallet"],["WHITEPAPER","Read the published protocol specification.",p.whitepaper,"READ DOCUMENT","whitepaper"],["NETWORK","View public network activity.",p.explorer,"VIEW EXPLORER","network"]] as const).map(([title,description,url,button,kind])=><article className="tool" key={title}><Label>{title}</Label><p>{description}</p><EcosystemGraphic kind={kind}/><External href={url}>{button}</External></article>)}</div></Section>
  <Tools/>
  <Section id="roadmap" label="05 / PROTOCOL ROADMAP" title="Follow the published milestones."><div className="cards three">{[["01","Architecture","Review protocol specifications and assumptions."],["02","Network","Inspect public chain activity and wallet resources."],["03","Development","Follow the published roadmap for current priorities."]].map(([n,title,description])=><article key={n}><Label>{n} / RESEARCH</Label><h3>{title}</h3><p>{description}</p></article>)}</div><div className="actions"><External href={p.whitepaper+"#roadmap"}>PUBLISHED ROADMAP</External></div></Section>
